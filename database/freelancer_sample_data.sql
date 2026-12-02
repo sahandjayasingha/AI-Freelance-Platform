@@ -90,7 +90,8 @@ FROM (VALUES
 JOIN Users u       ON u.Email = v.Email
 JOIN Freelancers f ON f.UserID = u.UserID;
 
-SQL
+Go
+ 
 CREATE PROCEDURE sp_GetSkillServiceReport
 AS
 BEGIN
