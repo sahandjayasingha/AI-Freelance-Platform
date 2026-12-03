@@ -2,8 +2,39 @@
 
 
 session_start();
-require_once __DIR__ . '/../db_connect.php';
-require_once __DIR__ . '/../includes/header.php';
+
+$dbCandidates = [
+    __DIR__ . '/db_connect.php',
+    __DIR__ . '/../db_connect.php',
+    __DIR__ . '/config/db_connect.php',
+    __DIR__ . '/../config/db_connect.php',
+    __DIR__ . '/includes/db_connect.php',
+    __DIR__ . '/../includes/db_connect.php',
+];
+$dbLoaded = false;
+foreach ($dbCandidates as $candidate) {
+    if (file_exists($candidate)) {
+        require_once $candidate;
+        $dbLoaded = true;
+        break;
+    }
+}
+if (!$dbLoaded) {
+    die('Error: db_connect.php not found.');
+}
+
+$headerCandidates = [
+    __DIR__ . '/../includes/header.php',
+    __DIR__ . '/includes/header.php',
+    __DIR__ . '/header.php',
+    __DIR__ . '/../header.php',
+];
+foreach ($headerCandidates as $hCandidate) {
+    if (file_exists($hCandidate)) {
+        require_once $hCandidate;
+        break;
+    }
+}
 
 
 $paymentRows      = [];
