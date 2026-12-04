@@ -14,13 +14,18 @@ if ($isLoggedIn && $userRole === 'Freelancer') {
         'freelancer_profile.php',
         'manage_skills.php',
         'manage_services.php',
-        'browse_projects.php'
+        'browse_projects.php',
+        'reviews.php'
     ];
 } elseif ($isLoggedIn && $userRole === 'Client') {
     $drawerPages = [
         'client_dashboard.php',
-        'client_profile.php',
         'post_project.php',
+        'select_proposal.php',
+        'manage_payments.php',
+        'reviews.php',
+        'client_profile.php',
+        'browse_freelancers.php',
         'my_projects.php'
     ];
 }
@@ -133,19 +138,36 @@ if ($showDrawer):
         z-index: 940;
     }
 
-    @media (max-width: 1450px) {
-        body.has-drawer .container {
-            width: calc(100% - 270px);
-            margin-left: 270px;
-            margin-right: auto;
+    @media (min-width: 901px) {
+        body.has-drawer {
+            padding-left: 270px !important;
+        }
+        body.has-drawer #mainTopHeader {
+            margin-left: -270px !important;
+            width: calc(100% + 270px) !important;
+        }
+        body.has-drawer .container,
+        body.has-drawer main,
+        body.has-drawer .page-wrapper {
+            max-width: 1150px !important;
+            width: 100% !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            padding-left: 28px !important;
+            padding-right: 28px !important;
+            box-sizing: border-box !important;
         }
     }
 
     @media (max-width: 900px) {
-        body.has-drawer .container {
-            width: 100%;
-            margin-left: auto;
-            padding: 0 20px;
+        body.has-drawer {
+            padding-left: 0 !important;
+        }
+        body.has-drawer .container,
+        body.has-drawer main {
+            width: 100% !important;
+            margin-left: auto !important;
+            padding: 0 20px !important;
         }
         .nav-drawer {
             transform: translateX(-100%);
@@ -198,19 +220,31 @@ if ($showDrawer):
         <?php elseif ($userRole === 'Client'): ?>
             <a href="client_dashboard.php" class="drawer-item <?php echo $currentPage === 'client_dashboard.php' ? 'active' : ''; ?>">
                 <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-                <span>Client Dashboard</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="post_project.php" class="drawer-item <?php echo $currentPage === 'post_project.php' ? 'active' : ''; ?>">
+                <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                <span>Post New Project</span>
+            </a>
+            <a href="select_proposal.php" class="drawer-item <?php echo $currentPage === 'select_proposal.php' ? 'active' : ''; ?>">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                <span>Manage Proposals</span>
+            </a>
+            <a href="manage_payments.php" class="drawer-item <?php echo $currentPage === 'manage_payments.php' ? 'active' : ''; ?>">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+                <span>Manage Payments</span>
+            </a>
+            <a href="reviews.php" class="drawer-item <?php echo $currentPage === 'reviews.php' ? 'active' : ''; ?>">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                <span>Project Reviews</span>
             </a>
             <a href="client_profile.php" class="drawer-item <?php echo $currentPage === 'client_profile.php' ? 'active' : ''; ?>">
                 <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
                 <span>Edit Profile</span>
             </a>
-            <a href="post_project.php" class="drawer-item <?php echo $currentPage === 'post_project.php' ? 'active' : ''; ?>">
-                <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-                <span>Post a Project</span>
-            </a>
-            <a href="my_projects.php" class="drawer-item <?php echo $currentPage === 'my_projects.php' ? 'active' : ''; ?>">
-                <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 0h-4V4h4v2z"/></svg>
-                <span>My Projects</span>
+            <a href="browse_freelancers.php" class="drawer-item <?php echo $currentPage === 'browse_freelancers.php' ? 'active' : ''; ?>">
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <span>Find Freelancers</span>
             </a>
         <?php endif; ?>
 
