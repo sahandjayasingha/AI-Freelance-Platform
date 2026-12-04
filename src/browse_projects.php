@@ -7,7 +7,7 @@ $minBudget = trim($_GET['min_budget'] ?? '');
 $projects = [];
 
 if ($conn) {
-    $sql = "SELECT p.ProjectID, p.Title, p.Description, p.Budget, p.Deadline, p.ProjectStatus, u.FullName AS ClientName, c.CompanyName
+    $sql = "SELECT p.ProjectID, p.ProjectTitle, p.Description, p.Budget, p.Deadline, p.ProjectStatus, u.FullName AS ClientName, c.CompanyName
             FROM dbo.Projects p
             INNER JOIN dbo.Clients c ON p.ClientID = c.ClientID
             INNER JOIN dbo.Users u ON c.UserID = u.UserID
@@ -15,7 +15,7 @@ if ($conn) {
     $params = [];
 
     if ($search !== '') {
-        $sql .= " AND (p.Title LIKE ? OR p.Description LIKE ?)";
+        $sql .= " AND (p.ProjectTitle LIKE ? OR p.Description LIKE ?)";
         $like = '%' . $search . '%';
         $params[] = $like;
         $params[] = $like;
@@ -39,13 +39,6 @@ $role = $_SESSION['UserRole'] ?? '';
 ?>
 
 <style>
-    .container {
-        max-width: 1100px;
-        margin: 40px auto;
-        padding: 0 20px;
-        flex: 1;
-        width: 100%;
-    }
     .page-header {
         margin-bottom: 28px;
     }
@@ -188,7 +181,7 @@ $role = $_SESSION['UserRole'] ?? '';
             <?php foreach ($projects as $p): ?>
                 <div class="project-card">
                     <div class="project-info">
-                        <h3><?php echo htmlspecialchars($p['Title']); ?></h3>
+                        <h3><?php echo htmlspecialchars($p['ProjectTitle']); ?></h3>
                         <div class="client-meta">
                             Posted by <?php echo htmlspecialchars($p['ClientName']); ?>
                             <?php if (!empty($p['CompanyName'])): ?>
