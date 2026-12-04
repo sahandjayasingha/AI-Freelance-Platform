@@ -141,7 +141,6 @@ if (session_status() === PHP_SESSION_NONE) {
         <a href="index.php" class="logo">AI Freelance Hub</a>
         <nav>
             <a href="index.php">Home</a>
-            <a href="browse_projects.php">Browse Projects</a>
             <?php if (isset($_SESSION['UserID'])): ?>
                 <?php if ($_SESSION['UserRole'] === 'Client'): ?>
                     <a href="client_dashboard.php">Dashboard</a>
@@ -150,10 +149,13 @@ if (session_status() === PHP_SESSION_NONE) {
                 <?php else: ?>
                     <a href="admin_dashboard.php">Admin Panel</a>
                 <?php endif; ?>
+            <a href="browse_projects.php">Browse Projects</a>
+            <a href="browse_freelancers.php">Find Freelancers</a>
                 <a href="logout.php" class="btn-logout">Logout (<?php echo htmlspecialchars($_SESSION['FullName']); ?>)</a>
             <?php else: ?>
                 <a href="login.php">Login</a>
                 <a href="register.php" class="btn-nav">Register</a>
             <?php endif; ?>
+            
         </nav>
     </header>
