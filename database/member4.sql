@@ -1,4 +1,3 @@
-
 USE AI_Freelance_DB;
 GO
 
