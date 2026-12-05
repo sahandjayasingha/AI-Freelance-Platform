@@ -68,7 +68,7 @@ if ($q2 && $row = sqlsrv_fetch_array($q2, SQLSRV_FETCH_ASSOC)) {
     $totalProjects = $row['Total'];
 }
 
-$q3 = sqlsrv_query($conn, "SELECT COUNT(*) AS Total FROM Projects WHERE Status = 'In Progress'");
+$q3 = sqlsrv_query($conn, "SELECT COUNT(*) AS Total FROM Projects WHERE ProjectStatus = 'In Progress'");
 if ($q3 && $row = sqlsrv_fetch_array($q3, SQLSRV_FETCH_ASSOC)) {
     $activeProjects = $row['Total'];
 }
@@ -92,13 +92,13 @@ if ($roleFilter === 'Freelancer' || $roleFilter === 'Client') {
 
 $skillsList = sqlsrv_query($conn, "SELECT SkillID, SkillName, Category FROM AI_Skills ORDER BY Category, SkillName");
 
-$projectsList = sqlsrv_query($conn, "SELECT p.ProjectID, p.Title, p.Budget, p.Status, u.FullName AS ClientName 
+$projectsList = sqlsrv_query($conn, "SELECT p.ProjectID, p.ProjectTitle, p.Budget, p.ProjectStatus, u.FullName AS ClientName 
                                       FROM Projects p 
                                       JOIN Clients c ON p.ClientID = c.ClientID 
                                       JOIN Users u ON c.UserID = u.UserID 
                                       ORDER BY p.ProjectID DESC");
 
-$paymentsList = sqlsrv_query($conn, "SELECT pay.PaymentID, p.Title AS ProjectTitle, pay.Amount, pay.PlatformFee, pay.PaymentMethod, pay.PaymentStatus 
+$paymentsList = sqlsrv_query($conn, "SELECT pay.PaymentID, p.ProjectTitle, pay.AmountPaid, pay.PlatformFee, pay.PaymentMethod, pay.PaymentStatus 
                                       FROM Payments pay
                                       JOIN Project_Assignments pa ON pay.AssignmentID = pa.AssignmentID
                                       JOIN Projects p ON pa.ProjectID = p.ProjectID
@@ -370,10 +370,10 @@ require_once 'includes/header.php';
                             <?php while ($proj = sqlsrv_fetch_array($projectsList, SQLSRV_FETCH_ASSOC)): ?>
                                 <tr>
                                     <td>#<?php echo $proj['ProjectID']; ?></td>
-                                    <td><?php echo htmlspecialchars($proj['Title']); ?></td>
+                                    <td><?php echo htmlspecialchars($proj['ProjectTitle']); ?></td>
                                     <td><?php echo htmlspecialchars($proj['ClientName']); ?></td>
                                     <td>$<?php echo number_format($proj['Budget'], 2); ?></td>
-                                    <td><strong><?php echo htmlspecialchars($proj['Status']); ?></strong></td>
+                                    <td><strong><?php echo htmlspecialchars($proj['ProjectStatus']); ?></strong></td>
                                 </tr>
                             <?php endwhile; ?>
                         <?php else: ?>
@@ -405,7 +405,7 @@ require_once 'includes/header.php';
                                 <tr>
                                     <td>#<?php echo $pay['PaymentID']; ?></td>
                                     <td><?php echo htmlspecialchars($pay['ProjectTitle']); ?></td>
-                                    <td>$<?php echo number_format($pay['Amount'], 2); ?></td>
+                                    <td>$<?php echo number_format($pay['AmountPaid'], 2); ?></td>
                                     <td style="color: #34d399;">$<?php echo number_format($pay['PlatformFee'], 2); ?></td>
                                     <td><strong><?php echo htmlspecialchars($pay['PaymentStatus']); ?></strong></td>
                                 </tr>
